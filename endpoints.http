@@ -1,0 +1,27 @@
+### Iniciar sesión con usuario o correo
+POST http://127.0.0.1:8000/auth/login
+Content-Type: application/json
+
+{
+  "usuario": "usuario_existente",
+  "contrasena": "contraseña"
+}
+### Iniciar sesión con usuario o correo
+POST http://127.0.0.1:8000/auth/login
+Content-Type: application/json
+
+{
+  "usuario": "gestionhumana",
+  "contrasena": "gh123"
+}
+
+### Validar sesión (pega el token recibido)
+GET http://127.0.0.1:8000/auth/validate
+Authorization: Bearer bd8dd3f1fa492722b6394c5ff45b21bc5e6d6fd2a7eefb73e0b5802fe3fce5f0
+
+### Cerrar sesión (después de esto, el paso 2 debe dar 401)
+POST http://127.0.0.1:8000/auth/logout
+Authorization: Bearer bd8dd3f1fa492722b6394c5ff45b21bc5e6d6fd2a7eefb73e0b5802fe3fce5f0
+
+###hola mundo
+GET http://127.0.0.1:8000/

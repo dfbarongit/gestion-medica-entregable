@@ -3,7 +3,6 @@
 namespace App\Controllers;
 
 use App\Models\User;
-use Exception;
 use Illuminate\Database\Eloquent\Collection;
 
 class UsersController
@@ -13,23 +12,36 @@ class UsersController
         return User::all();
     }
 
-    function find_user(string $username, string $password): User
+    function findByIdentifier(string $identifier): ?User
     {
-        // $user = User::where("username", $username)
-        //     ->where("password", $password)->get();
-        // if (count($user) == 0) {
-        //     throw new Exception("Usuario no encontrado", 1);
-        // }
-        // return $user[0];
-        return User::where("username", $username)->where("password", $password)->firstOrFail();
+        $user = User::where('usuario', $identifier)->first();
+        return $user ?? User::where('correo', $identifier)->first();
+    }
+
+    function verifyPassword(User $user, string $password): bool
+    {
+        $storedPassword = (string) $user->contrasena;
+        if (password_verify($password, $storedPassword)) {
+            return true;
+        }
+
+        // Upgrade existing plaintext passwords the first time their owner logs in.
+        if (hash_equals($storedPassword, $password)) {
+            $user->contrasena = password_hash($password, PASSWORD_DEFAULT);
+            $user->save();
+            return true;
+        }
+
+        return false;
     }
 
     function create(array $data): User
     {
         $user = new User();
         $user->nombre = $data["nombre"];
-        $user->username = $data["username"];
-        $user->password = $data["password"];
+        $user->usuario = $data["usuario"] ?? $data["username"];
+        $user->correo = $data["correo"] ?? $data["email"] ?? null;
+        $user->contrasena = password_hash($data["contrasena"] ?? $data["password"], PASSWORD_DEFAULT);
         $user->save();
         return $user;
     }
@@ -37,8 +49,9 @@ class UsersController
     function update(int $id, array $data):User{
         $user = User::findOrFail($id);
         $user->nombre = $data["nombre"];
-        $user->username = $data["username"];
-        $user->password = $data["password"];
+        $user->usuario = $data["usuario"] ?? $data["username"];
+        $user->correo = $data["correo"] ?? $data["email"] ?? null;
+        $user->contrasena = password_hash($data["contrasena"] ?? $data["password"], PASSWORD_DEFAULT);
         $user->save();
         return $user;
     }
