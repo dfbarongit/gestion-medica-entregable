@@ -4,9 +4,8 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 
-class User extends Model
+class Incapacidad extends Model
 {
-    protected $table = 'usuarios';
+    protected $table = 'incapacidades';
     public $timestamps = false;
-    protected $hidden = ['password'];
 }
