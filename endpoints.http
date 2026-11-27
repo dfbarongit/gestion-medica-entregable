@@ -1,47 +1,44 @@
 ### Listar todas las incapacidades
 GET http://127.0.0.1:8000/incapacidades
 
-### Buscar empleados por documento
-GET http://127.0.0.1:8000/empleados?documento=1000123456
+### Listar incapacidades filtradas
+GET http://127.0.0.1:8000/incapacidades?empleado_id=2
+### Listar incapacidades filtradas
+GET http://127.0.0.1:8000/incapacidades?empleado_id=1&tipo=licencia_medica
 
-### Filtrar por area y estado (los filtros se combinan con AND)
-GET http://127.0.0.1:8000/empleados?area=Tecnologia&estado=activo
-
-### Filtrar por documento, area y estado
-GET http://127.0.0.1:8000/empleados?documento=1000123456&area=Tecnologia&estado=activo
-
-### Crear un nuevo empleado
-POST http://127.0.0.1:8000/empleados
+### Crear una nueva incapacidad
+POST http://127.0.0.1:8000/incapacidades
 Content-Type: application/json
 
 {
-  "nombres": "miNombbre",
-  "apellidos": "miApellido",
-  "documento": "miDocumento",
-  "correo": "miCorreo",
-  "telefono": "12345",
-  "cargo": "miCargo",
-  "area": "miArea",
-  "fecha_ingreso": "2024-07-14"
+  "empleado_id": "2",
+  "fecha_inicio": "2026-11-11",
+  "fecha_fin": "2026-11-19",
+  "tipo": "enfermedad_general",
+  "diagnostico_general": "gripa",
+  "entidad_medica": "eps",
+  "observaciones": "",
+  "estado": "registrada"
 }
 
-###editar Empleado por id
-PUT http://127.0.0.1:8000/empleados/1
+###editar incapacidad por id
+PUT http://127.0.0.1:8000/incapacidades/7
 Content-Type: application/json
 
 {
-  "nombres": "Carlos",
-  "apellidos": "Ramirez",
-  "documento": "1000123456",
-  "correo": "carlos@empresa.com",
-  "telefono": "3001234567",
-  "cargo": "Analista",
-  "area": "Tecnologia",
-  "estado": "activo"
+  "fecha_inicio": "2026-11-17",
+  "fecha_fin": "2026-11-19",
+  "observaciones": "",
+  "estado": "aprobada"
 }
 
-###Cambiar estado por id
-PUT http://127.0.0.1:8000/empleados/1/estado
+###finalizar incapacidad
+PUT http://127.0.0.1:8000/incapacidades/finalizar/7
+Content-Type: application/json
+
+{
+  "estado": "finalizada"
+}
 
 
 ###hola mundo

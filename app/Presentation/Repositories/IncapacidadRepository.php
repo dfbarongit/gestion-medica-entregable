@@ -3,6 +3,8 @@
 namespace App\Presentation\Repositories;
 
 use App\Controllers\IncapacidadController;
+use Exception;
+use DomainException;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Psr\Http\Message\ResponseInterface as Response;
 use Psr\Http\Message\ServerRequestInterface as Request;
@@ -11,25 +13,28 @@ class IncapacidadRepository
 {
 
     public function create(Request $request, Response $response, $args): Response
-    {
-        try {
-            $body = $request->getBody()->getContents();
-            $data = json_decode($body, true);
-            $controller = new EmpleadosController();
-            $row = $controller->create($data);
-            $response->getBody()->write($row->toJson());
-            return $response->withHeader("Content-Type", "application/json");
-        } catch (\DomainException $ex) {
-            return $this->conflictResponse($response, $ex);
-        } catch (ModelNotFoundException $ex) {
-            return $response->withStatus(406);
-        }
+{
+    try {
+        $body = $request->getBody()->getContents();
+        $data = json_decode($body, true);
+        $controller = new IncapacidadController();
+        $row = $controller->create($data);
+        $response->getBody()->write($row->toJson());
+        return $response->withStatus(201)->withHeader("Content-Type", "application/json");
+    } catch (DomainException $ex) {
+        // 409 Conflict: cuando se cruzan las fechas
+        return $response->withStatus(409, "Ya existe una incapacidad para este empleado que sobreescribe las fechas indicadas");
+    } catch (Exception $ex) {
+        // 400 Bad Request: si faltan datos o fecha_inicio > fecha_fin
+        return $response->withStatus(400);
     }
+}
 
     public function get(Request $request, Response $response, $args): Response
     {
+
         $filters = $request->getQueryParams();
-        $allowedFilters = ["documento", "area", "estado"];
+        $allowedFilters = ["empleado_id", "fecha", "tipo", "estado"];
         foreach ($filters as $key => $value) {
             if (!in_array($key, $allowedFilters, true) || !is_string($value) || trim($value) === "") {
                 $response->getBody()->write(json_encode([
@@ -51,8 +56,24 @@ class IncapacidadRepository
             $id = $args['id'];
             $body = $request->getBody()->getContents();
             $data = json_decode($body, true);
-            $controller = new EmpleadosController();
+            $controller = new IncapacidadController();
             $row = $controller->update($id, $data);
+            $response->getBody()->write($row->toJson());
+            return $response->withHeader("Content-Type", "application/json");
+        } catch (\DomainException $ex) {
+            return $this->conflictResponse($response, $ex);
+        } catch (ModelNotFoundException $ex) {
+            return $response->withStatus(404);
+        }
+    }
+    public function setToFinalizada(Request $request, Response $response, $args)
+    {
+        try {
+            $id = $args['id'];
+            $body = $request->getBody()->getContents();
+            $data = json_decode($body, true);
+            $controller = new IncapacidadController();
+            $row = $controller->setToFinalizada($id);
             $response->getBody()->write($row->toJson());
             return $response->withHeader("Content-Type", "application/json");
         } catch (\DomainException $ex) {

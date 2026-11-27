@@ -11,8 +11,9 @@ return function (App $app) {
     //     return $repository->all($request, $response, $args);
     // });
     
-    $app->post('/empleados', [EmpleadoRepository::class, 'create']);
+    $app->post('/incapacidades', [IncapacidadRepository::class, 'create']);
     $app->get('/incapacidades', [IncapacidadRepository::class, 'get']);
-    $app->put('/empleados/{id}', [EmpleadoRepository::class, 'update']);
+    $app->put('/incapacidades/{id}', [IncapacidadRepository::class, 'update']);
+    $app->put('/incapacidades/finalizar/{id}', [IncapacidadRepository::class, 'setToFinalizada']);
     $app->put('/empleados/{id}/estado', [EmpleadoRepository::class, 'setEstado']);
 };
