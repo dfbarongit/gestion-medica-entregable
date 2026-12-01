@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class User extends Model
 {
+    protected $connection = 'ms_auth';
     protected $table = 'usuarios';
-    public $timestamps = false;
-    protected $hidden = ['password'];
+    protected $hidden = ['contrasena', 'token'];
 }

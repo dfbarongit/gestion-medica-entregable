@@ -1,0 +1,40 @@
+### Listar el historial completo de seguimientos
+GET http://127.0.0.1:8000/seguimientos
+
+### Historial de una incapacidad
+GET http://127.0.0.1:8000/seguimientos?incapacidad_id=1
+
+### Historial filtrado por estado y responsable
+GET http://127.0.0.1:8000/seguimientos?estado=aprobada&usuario_responsable=2
+
+### Historial por rango de fechas
+GET http://127.0.0.1:8000/seguimientos?fecha_desde=2026-11-01&fecha_hasta=2026-11-30
+
+### Historial de una incapacidad (ruta directa)
+GET http://127.0.0.1:8000/incapacidades/1/seguimientos
+
+### Registrar seguimiento (también actualiza el estado de la incapacidad)
+POST http://127.0.0.1:8000/seguimientos
+Content-Type: application/json
+
+{
+  "incapacidad_id": 7,
+  "fecha": "2026-11-27",
+  "comentario": "Se revisa documentación y se aprueba la incapacidad.",
+  "estado": "aprobada",
+  "usuario_responsable": 1
+}
+
+### Cambiar el estado de una incapacidad y dejar constancia en el historial
+PUT http://127.0.0.1:8000/incapacidades/7/estado
+Content-Type: application/json
+
+{
+  "fecha": "2026-11-27",
+  "comentario": "Cambio de estado a finalizada tras verificación médica.",
+  "estado": "finalizada",
+  "usuario_responsable": 1
+}
+
+### hola mundo
+GET http://127.0.0.1:8000/

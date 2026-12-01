@@ -2,18 +2,17 @@
 
 // use Psr\Http\Message\ResponseInterface as Response;
 // use Psr\Http\Message\ServerRequestInterface as Request;
-use App\Presentation\Repositories\UserRepository;
+use App\Presentation\Repositories\SeguimientoRepository;
 use Slim\App;
 
 return function (App $app) {
-    // $app->get('/usuarios', function (Request $request, Response $response, $args) {
-    //     $repository = new UserRepository();
+    // $app->get('/seguimientos', function (Request $request, Response $response, $args) {
+    //     $repository = new SeguimientoRepository();
     //     return $repository->all($request, $response, $args);
     // });
-    
-    $app->post('/login', [UserRepository::class, 'login']);
-    $app->get('/usuarios', [UserRepository::class, 'all']);
-    $app->post('/usuarios', [UserRepository::class, 'create']);
-    $app->put('/usuarios/{id}', [UserRepository::class, 'update']);
-    $app->delete('/usuarios/{id}', [UserRepository::class, 'delete']);
+
+    $app->post('/seguimientos', [SeguimientoRepository::class, 'create']);
+    $app->get('/seguimientos', [SeguimientoRepository::class, 'get']);
+    $app->get('/incapacidades/{id}/seguimientos', [SeguimientoRepository::class, 'getByIncapacidad']);
+    $app->put('/incapacidades/{id}/estado', [SeguimientoRepository::class, 'updateEstado']);
 };
