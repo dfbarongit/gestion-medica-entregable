@@ -46,7 +46,7 @@ class EmpleadosController
         $empleado->telefono = $data["telefono"];
         $empleado->cargo = $data["cargo"];
         $empleado->area = $data["area"];
-        $empleado->area = $data["estado"];
+        $empleado->estado = $data["estado"];
         $empleado->save();
         return $empleado;
     }

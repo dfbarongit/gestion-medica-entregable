@@ -1,5 +1,5 @@
 ### Listar todos los empleados
-GET http://127.0.0.1:8000/empleados
+GET http://127.0.0.1:8002/empleados
 
 ### Buscar empleados por documento
 GET http://127.0.0.1:8000/empleados?documento=1000123456
@@ -11,7 +11,7 @@ GET http://127.0.0.1:8000/empleados?area=Tecnologia&estado=activo
 GET http://127.0.0.1:8000/empleados?documento=1000123456&area=Tecnologia&estado=activo
 
 ### Crear un nuevo empleado
-POST http://127.0.0.1:8000/empleados
+POST http://127.0.0.1:8002/empleados
 Content-Type: application/json
 
 {
@@ -24,7 +24,6 @@ Content-Type: application/json
   "area": "miArea",
   "fecha_ingreso": "2024-07-14"
 }
-# Responde 409 Conflict si el documento o correo ya existe.
 
 ###editar Empleado por id
 PUT http://127.0.0.1:8000/empleados/1
