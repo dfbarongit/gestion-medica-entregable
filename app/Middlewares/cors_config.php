@@ -19,6 +19,6 @@ return function (App $app): void {
         return $response
             ->withHeader('Access-Control-Allow-Origin', '*')
             ->withHeader('Access-Control-Allow-Headers', 'Authorization, Content-Type')
-            ->withHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
+            ->withHeader('Access-Control-Allow-Methods', 'GET, POST, PUT, OPTIONS');
     });
 };
