@@ -1,19 +1,19 @@
 ### Listar todas las incapacidades
-GET http://127.0.0.1:8000/incapacidades
+GET http://127.0.0.1:8003/incapacidades
 
 ### Listar incapacidades filtradas
-GET http://127.0.0.1:8000/incapacidades?empleado_id=2
+GET http://127.0.0.1:8003/incapacidades?empleado_id=2
 ### Listar incapacidades filtradas
-GET http://127.0.0.1:8000/incapacidades?empleado_id=1&tipo=licencia_medica
+GET http://127.0.0.1:8003/incapacidades?empleado_id=1&tipo=licencia_medica
 
 ### Crear una nueva incapacidad
-POST http://127.0.0.1:8000/incapacidades
+POST http://127.0.0.1:8003/incapacidades
 Content-Type: application/json
 
 {
-  "empleado_id": "2",
-  "fecha_inicio": "2026-11-11",
-  "fecha_fin": "2026-11-19",
+  "empleado_id": "1",
+  "fecha_inicio": "2026-11-20",
+  "fecha_fin": "2026-11-28",
   "tipo": "enfermedad_general",
   "diagnostico_general": "gripa",
   "entidad_medica": "eps",
@@ -22,7 +22,7 @@ Content-Type: application/json
 }
 
 ###editar incapacidad por id
-PUT http://127.0.0.1:8000/incapacidades/7
+PUT http://127.0.0.1:8003/incapacidades/7
 Content-Type: application/json
 
 {
@@ -33,7 +33,7 @@ Content-Type: application/json
 }
 
 ###finalizar incapacidad
-PUT http://127.0.0.1:8000/incapacidades/finalizar/7
+PUT http://127.0.0.1:8003/incapacidades/finalizar/7
 Content-Type: application/json
 
 {
@@ -42,4 +42,4 @@ Content-Type: application/json
 
 
 ###hola mundo
-GET http://127.0.0.1:8000/
+GET http://127.0.0.1:8003/
