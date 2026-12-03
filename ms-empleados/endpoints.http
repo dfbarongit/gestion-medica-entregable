@@ -1,0 +1,48 @@
+### Listar todos los empleados
+GET http://127.0.0.1:8002/empleados
+
+### Buscar empleados por documento
+GET http://127.0.0.1:8002/empleados?documento=1000123456
+
+### Filtrar por area y estado (los filtros se combinan con AND)
+GET http://127.0.0.1:8002/empleados?area=Tecnologia&estado=activo
+
+### Filtrar por documento, area y estado
+GET http://127.0.0.1:8002/empleados?documento=1000123456&area=Tecnologia&estado=activo
+
+### Crear un nuevo empleado
+POST http://127.0.0.1:8002/empleados
+Content-Type: application/json
+
+{
+  "nombres": "miNombbre",
+  "apellidos": "miApellido",
+  "documento": "miDocumento",
+  "correo": "miCorreo",
+  "telefono": "12345",
+  "cargo": "miCargo",
+  "area": "miArea",
+  "fecha_ingreso": "2024-07-14"
+}
+
+###editar Empleado por id
+PUT http://127.0.0.1:8002/empleados/1
+Content-Type: application/json
+
+{
+  "nombres": "Carlos",
+  "apellidos": "Ramirez",
+  "documento": "1000123456",
+  "correo": "carlos@empresa.com",
+  "telefono": "3001234567",
+  "cargo": "Analista",
+  "area": "Tecnologia",
+  "estado": "activo"
+}
+
+###Cambiar estado por id
+PUT http://127.0.0.1:8002/empleados/1/estado
+
+
+###hola mundo
+GET http://127.0.0.1:8002/
