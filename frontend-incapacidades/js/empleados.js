@@ -186,7 +186,7 @@ $("form_filtros").addEventListener("reset", (evento) => {
 
 $("btnValidarSesion").addEventListener("click", async () => {
   const valida = await validarSesionActual(alert);
-  if (!valida) {
+  if (valida === false) {
     window.location.href = "auth.html";
   }
 });

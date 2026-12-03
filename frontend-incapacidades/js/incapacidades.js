@@ -237,7 +237,7 @@ $("btnLimpiarFiltros").addEventListener("click", () => {
 
 $("btnValidarSesion").addEventListener("click", async () => {
   const valida = await validarSesionActual(mostrar);
-  if (!valida) {
+  if (valida === false) {
     window.location.href = "auth.html";
   }
 });

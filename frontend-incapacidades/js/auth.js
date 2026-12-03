@@ -1,10 +1,15 @@
 const $ = (id) => document.getElementById(id);
 
-function cargarTokenGuardado() {
+async function cargarTokenGuardado() {
   const token = obtenerToken();
   if (token) {
-    window.location.href = "empleados.html";
-    $("token").value = token;
+    const valida = await validarSesionActual((mensaje) => {
+      $("error_credenciales").textContent = mensaje;
+    });
+    if (valida) {
+      window.location.href = "empleados.html";
+      return;
+    }
   }
   mostrarUsuarioActual();
 }
@@ -33,7 +38,8 @@ async function iniciarSesion(evento) {
       window.location.href = "empleados.html";
     }
   } catch (error) {
-    alert("Error: " + error.message);
+    $("error_credenciales").textContent =
+      "No hay conexión con el servicio de autenticación. Verifica que los microservicios estén iniciados.";
   }
 }
 

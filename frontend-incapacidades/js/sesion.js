@@ -59,12 +59,19 @@ async function validarSesionActual(mostrarMensaje) {
         const datos = await respuesta.json();
 
         if (!respuesta.ok) {
-            borrarSesion();
-            mostrarUsuarioActual();
-            if (mostrarMensaje) {
-                mostrarMensaje(JSON.stringify(datos, null, 2));
+            if (respuesta.status === 401 || respuesta.status === 403) {
+                borrarSesion();
+                mostrarUsuarioActual();
+                if (mostrarMensaje) {
+                    mostrarMensaje(JSON.stringify(datos, null, 2));
+                }
+                return false;
             }
-            return false;
+
+            if (mostrarMensaje) {
+                mostrarMensaje('El servicio de autenticación no está disponible (HTTP ' + respuesta.status + ').');
+            }
+            return null;
         }
 
         if (datos.usuario) {
@@ -78,9 +85,9 @@ async function validarSesionActual(mostrarMensaje) {
         return true;
     } catch (error) {
         if (mostrarMensaje) {
-            mostrarMensaje('Error: ' + error.message);
+            mostrarMensaje('No hay conexión con el servicio de autenticación. Verifica que los microservicios estén iniciados.');
         }
-        return false;
+        return null;
     }
 }
 
@@ -91,13 +98,12 @@ async function requerirAutenticacion() {
         return false;
     }
 
-    const valida = await validarSesionActual();
-    if (!valida) {
+    const valida = await validarSesionActual(alert);
+    if (valida === false) {
         window.location.href = 'auth.html';
-        return false;
     }
 
-    return true;
+    return valida === true;
 }
 
 async function cerrarSesionActual(mostrarMensaje) {
