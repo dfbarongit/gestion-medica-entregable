@@ -8,7 +8,7 @@ $capsule = new Capsule;
 $capsule->addConnection([
     'driver'    => 'mysql',
     'host'      => '127.0.0.1',
-    'database'  => 'ms-seguimiento',
+    'database'  => 'ms_seguimiento',
     'username'  => 'root',
     'password'  => '',
     'charset'   => 'utf8',
@@ -21,7 +21,7 @@ $capsule->addConnection([
 $capsule->addConnection([
     'driver'    => 'mysql',
     'host'      => '127.0.0.1',
-    'database'  => 'ms-incapacidades',
+    'database'  => 'ms_incapacidades',
     'username'  => 'root',
     'password'  => '',
     'charset'   => 'utf8',
@@ -32,7 +32,7 @@ $capsule->addConnection([
 $capsule->addConnection([
     'driver'    => 'mysql',
     'host'      => '127.0.0.1',
-    'database'  => 'ms-auth',
+    'database'  => 'ms_auth',
     'username'  => 'root',
     'password'  => '',
     'charset'   => 'utf8',
