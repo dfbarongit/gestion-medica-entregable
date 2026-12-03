@@ -2,13 +2,13 @@
 GET http://127.0.0.1:8002/empleados
 
 ### Buscar empleados por documento
-GET http://127.0.0.1:8000/empleados?documento=1000123456
+GET http://127.0.0.1:8002/empleados?documento=1000123456
 
 ### Filtrar por area y estado (los filtros se combinan con AND)
-GET http://127.0.0.1:8000/empleados?area=Tecnologia&estado=activo
+GET http://127.0.0.1:8002/empleados?area=Tecnologia&estado=activo
 
 ### Filtrar por documento, area y estado
-GET http://127.0.0.1:8000/empleados?documento=1000123456&area=Tecnologia&estado=activo
+GET http://127.0.0.1:8002/empleados?documento=1000123456&area=Tecnologia&estado=activo
 
 ### Crear un nuevo empleado
 POST http://127.0.0.1:8002/empleados
@@ -26,7 +26,7 @@ Content-Type: application/json
 }
 
 ###editar Empleado por id
-PUT http://127.0.0.1:8000/empleados/1
+PUT http://127.0.0.1:8002/empleados/1
 Content-Type: application/json
 
 {
@@ -41,8 +41,8 @@ Content-Type: application/json
 }
 
 ###Cambiar estado por id
-PUT http://127.0.0.1:8000/empleados/1/estado
+PUT http://127.0.0.1:8002/empleados/1/estado
 
 
 ###hola mundo
-GET http://127.0.0.1:8000/
+GET http://127.0.0.1:8002/
