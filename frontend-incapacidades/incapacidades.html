@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Incapacidades | Gestión de Incapacidades</title>
+</head>
+
+<body>
+    <header>
+        <h1>Gestión de Incapacidades</h1>
+
+        <nav aria-label="Navegación principal">
+            <a href="empleados.html">Empleados</a>
+            <a href="incapacidades.html" aria-current="page">Incapacidades</a>
+            <a href="seguimiento.html">Seguimiento</a>
+        </nav>
+
+        <section id="sesion">
+            <h2>Sesión</h2>
+            <p>Usuario: <strong id="usuarioActual">No autenticado</strong></p>
+            <p>
+                <button type="button" id="btnValidarSesion">Validar sesión</button>
+                <button type="button" id="btnCerrarSesion">Cerrar sesión</button>
+                <a href="auth.html">Iniciar sesión</a>
+            </p>
+        </section>
+    </header>
+
+    <main>
+        <h2>Incapacidades</h2>
+        <p>Consulta, registro, actualización y finalización de incapacidades.</p>
+
+        <section>
+            <h3>Datos de la incapacidad</h3>
+            <p>Seleccione una incapacidad de la tabla para editarla o finalizarla.</p>
+
+            <fieldset>
+                <legend>Información de la incapacidad</legend>
+                <form action="">
+                    <input id="id" type="text" hidden>
+                    <div>
+                        <label>Empleado id:</label>
+                        <select id="empleado_id">
+                            <!--lista empleados-->
+
+                        </select>
+                    </div>
+                    <div>
+                        <label>Fecha inicio:</label>
+                        <input id="fecha_inicio" type="date" required>
+                    </div>
+                    <div>
+                        <label>Fecha fin:</label>
+                        <input id="fecha_fin" type="date" required>
+                    </div>
+                    <div>
+                        <label>Tipo:</label>
+                        <select id="tipo" required>
+                            <option value="" selected disabled>--Seleccione una opción--</option>
+                            <option value="enfermedad_general">Enfermedad general</option>
+                            <option value="accidente_laboral">Accidente laboral</option>
+                            <option value="licencia_medica">Licencia medica</option>
+                            <option value="incapacidad_temporal">Incapacidad temporal</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label>Diagnóstico general:</label>
+                        <input id="diagnostico_general" type="text" required>
+                    </div>
+                    <div>
+                        <label>Entidad médica:</label>
+                        <input id="entidad_medica" type="text" required>
+                    </div>
+                    <div>
+                        <label>Observaciones:</label>
+                        <input id="observaciones" type="text">
+                    </div>
+                    <div>
+                        <label>Estado:</label>
+                        <select id="estado" required>
+                            <option value="" selected disabled>--Seleccione una opción--</option>
+                            <option value="registrada">Registrada</option>
+                            <option value="en_revision">En revisión</option>
+                            <option value="aprobada">Aprobada</option>
+                            <option value="rechazada">Rechazada</option>
+                            <option value="finalizada">Finalizada</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" id="btnGuardar">Guardar</button>
+                    <button type="button" id="btnFinalizar">Finalizar incapacidad</button>
+                    <button type="reset" id="btnLimpiarIncapacidad">Limpiar formulario</button>
+                </form>
+            </fieldset>
+        </section>
+
+        <section>
+            <h3>Buscar incapacidades</h3>
+
+            <fieldset>
+                <legend>Filtros de búsqueda</legend>
+                <div>
+                    <label>Empleado:</label>
+                    <select id="filtroEmpleado">
+                        <option value="">Todos</option>
+                    </select>
+                </div>
+                <div>
+                    <label>Fecha:</label>
+                    <input id="filtroFecha" type="date">
+                </div>
+                <div>
+                    <label>Tipo:</label>
+                    <select id="filtroTipo">
+                        <option value="">Todos</option>
+                        <option value="enfermedad_general">Enfermedad general</option>
+                        <option value="accidente_laboral">Accidente laboral</option>
+                        <option value="licencia_medica">Licencia medica</option>
+                        <option value="incapacidad_temporal">Incapacidad temporal</option>
+                    </select>
+                </div>
+                <div>
+                    <label>Estado:</label>
+                    <select id="filtroEstado">
+                        <option value="">Todos</option>
+                        <option value="registrada">Registrada</option>
+                        <option value="en_revision">En revisión</option>
+                        <option value="aprobada">Aprobada</option>
+                        <option value="rechazada">Rechazada</option>
+                        <option value="finalizada">Finalizada</option>
+                    </select>
+                </div>
+
+                <button type="button" id="btnBuscar">Buscar</button>
+                <button type="button" id="btnLimpiarFiltros">Limpiar filtros</button>
+            </fieldset>
+        </section>
+
+        <section>
+            <h3>Incapacidades registradas</h3>
+
+            <table id="tablaIncapacidades">
+                <thead>
+                    <tr>
+                        <th>Empleado</th>
+                        <th>Fecha inicio</th>
+                        <th>Fecha fin</th>
+                        <th>Tipo</th>
+                        <th>Diagnóstico</th>
+                        <th>Entidad médica</th>
+                        <th>Observaciones</th>
+                        <th>Estado</th>
+                        <th>Días</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody id="tIncapacidades">
+                    <tr>
+                        <td>Cargando...</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <p id="sinIncapacidades"></p>
+        </section>
+
+        <section>
+            <h3>Mensajes del sistema</h3>
+            <pre id="resultado"></pre>
+        </section>
+    </main>
+
+    <footer>
+        <p>Gestión de Incapacidades</p>
+    </footer>
+
+    <script src="js/config.js"></script>
+    <script src="js/sesion.js"></script>
+    <script src="js/incapacidades.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Empleados | Gestión de Incapacidades</title>
+</head>
+
+<body>
+    <header>
+        <h1>Gestión de Incapacidades</h1>
+
+        <nav aria-label="Navegación principal">
+            <a href="empleados.html" aria-current="page">Empleados</a>
+            <a href="incapacidades.html">Incapacidades</a>
+            <a href="seguimiento.html">Seguimiento</a>
+        </nav>
+
+        <section id="sesion">
+            <h2>Sesión</h2>
+            <p>Usuario: <strong id="usuarioActual">No autenticado</strong></p>
+            <p>
+                <button type="button" id="btnValidarSesion">Validar sesión</button>
+                <button type="button" id="btnCerrarSesion">Cerrar sesión</button>
+            </p>
+            <!-- TODO: validar el token del usuario antes de habilitar las operaciones de esta página. -->
+        </section>
+    </header>
+
+    <main>
+        <h2>Gestión de Empleados</h2>
+
+        <section>
+
+            <fieldset>
+                <legend><strong id="titulo_form">Nuevo empleado</strong></legend>
+                <form action="">
+                    <input id="id" type="text" hidden>
+                    <div>
+                        <label>Nombres:</label>
+                        <input id="nombres" type="text" required>
+                    </div>
+                    <div>
+                        <label>Apellidos: </label>
+                        <input id="apellidos" type="text" required>
+                    </div>
+                    <div>
+                        <label>Documento:</label>
+                        <input id="documento" type="number" required>
+                    </div>
+                    <div>
+
+                        <label>Correo: </label>
+                        <input id="correo" type="text" required>
+                    </div>
+                    <div>
+                        <label>Teléfono: </label>
+                        <input id="telefono" type="number" required>
+                    </div>
+                    <div>
+                        <label>Cargo:</label>
+                        <input id="cargo" type="text" required>
+                    </div>
+                    <div>
+                        <label>Área: </label>
+                        <input id="area" type="text" required>
+                    </div>
+                    <div>
+                        <label>Fecha de ingreso:</label>
+                        <input id="fecha_ingreso" type="date" required>
+                    </div>
+                    <div>
+                        <label>Estado: </label>
+                        <select id="estado" required>
+                            <option value="activo">Activo</option>
+                            <option value="inactivo">Inactivo</option>
+                        </select>
+                    </div>
+
+
+                    <button type="submit" id="btnEditar">Guardar</button>
+                    <button type="reset" id="btnLimpiarEmpleado">Limpiar formulario</button>
+                </form>
+            </fieldset>
+            <!--  conectar estos botones con las peticiones fetch y mostrar la respuesta -->
+        </section>
+
+        <section>
+            <h3>Empleados registrados</h3>
+            <div>
+                <h4>Filtro de búsqueda</h2>
+                <form id="form_filtros" action="">
+                    <div>
+                        <label for="filtro_documento">Documento</label>
+                        <input id="filtro_documento" type="number">
+                    </div>
+                    <div>
+
+                        <label for="filtro_area">Área</label>
+                        <input id="filtro_area" type="text">
+                    </div>
+                    <div>
+                        <label for="filtro_estado">Estado</label>
+                        <select name="filtro_estado" id="filtro_estado">
+                            <option value="" selected disabled>--Seleccione una opción--</option>
+                            <option value="activo">Activo</option>
+                            <option value="inactivo">Inactivo</option>
+                        </select>
+                    </div>
+                    <button type="submit" id="btnFiltroSubmit">Filtrar</button>
+                    <button type="reset" id="btnFiltroReset">Eliminar filtros</button>
+                </form>
+            </div>
+
+            <table id="tablaEmpleados">
+                <thead>
+                    <tr>
+                        <th>Nombres</th>
+                        <th>Apellidos</th>
+                        <th>Documento</th>
+                        <th>Correo</th>
+                        <th>Teléfono</th>
+                        <th>Cargo</th>
+                        <th>Área</th>
+                        <th>Fecha de ingreso</th>
+                        <th>Estado</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody id="tEmpleados">
+                    <tr>
+                        <td>Cargando...</td>
+                    </tr>
+                    <!-- TODO: aquí se cargarán los empleados consultados. -->
+                </tbody>
+            </table>
+
+            <p id="sinEmpleados"><!-- Mensaje para indicar que no hay resultados. --></p>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>Gestión de Incapacidades</p>
+    </footer>
+
+    <script src="js/config.js"></script>
+    <script src="js/sesion.js"></script>
+    <script src="js/empleados.js"></script>
+</body>
+
+</html>

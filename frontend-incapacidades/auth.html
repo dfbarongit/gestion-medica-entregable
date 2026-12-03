@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iniciar sesión | Gestión de Incapacidades</title>
+</head>
+
+<body>
+    <header>
+        <h1>Gestión de Incapacidades</h1>
+        <p>Acceso al sistema</p>
+    </header>
+
+    <main>
+        <section>
+            <h2>Iniciar sesión</h2>
+
+            <fieldset>
+                <legend>Credenciales</legend>
+                <form action="">
+                    <div>
+                        <label>Usuario o correo:</label>
+                        <input id="usuario" type="text">
+                    </div>
+                    <div>
+                        <label>Contraseña:</label>
+                        <input id="contrasena" type="password">
+                    </div>
+                    <p id="error_credenciales"></p>
+
+                    <button type="submit" id="btnLogin">Iniciar sesión</button>
+                    <button type="reset" id="btnLimpiarAuth">Limpiar</button>
+                </form>
+            </fieldset>
+        </section>
+    </main>
+
+    <footer>
+        <p>Gestión de Incapacidades</p>
+    </footer>
+
+    <script src="js/config.js"></script>
+    <script src="js/sesion.js"></script>
+    <script src="js/auth.js"></script>
+</body>
+
+</html>

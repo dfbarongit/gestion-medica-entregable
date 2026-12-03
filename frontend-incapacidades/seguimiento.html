@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seguimiento | Gestión de Incapacidades</title>
+</head>
+
+<body>
+    <header>
+        <h1>Gestión de Incapacidades</h1>
+
+        <nav aria-label="Navegación principal">
+            <a href="empleados.html">Empleados</a>
+            <a href="incapacidades.html">Incapacidades</a>
+            <a href="seguimiento.html" aria-current="page">Seguimiento</a>
+        </nav>
+
+        <section id="sesion">
+            <h2>Sesión</h2>
+            <p>Usuario: <strong id="usuarioActual">No autenticado</strong></p>
+            <p>
+                <button type="button" id="btnValidarSesion">Validar sesión</button>
+                <button type="button" id="btnCerrarSesion">Cerrar sesión</button>
+                <a href="auth.html">Iniciar sesión</a>
+            </p>
+        </section>
+    </header>
+
+    <main>
+        <h2>Seguimiento</h2>
+        <p>Registro de observaciones, cambios de estado e historial de cada incapacidad.</p>
+
+        <section>
+            <h3>Datos del seguimiento</h3>
+            <p>Seleccione un seguimiento de la tabla para reutilizar sus datos en el formulario.</p>
+
+            <fieldset>
+                <legend>Información del seguimiento</legend>
+                <form action="">
+                    <div>
+                        <label>Incapacidad id:</label>
+                        <input id="incapacidad_id" type="text">
+                    </div>
+                    <div>
+                        <label>Fecha:</label>
+                        <input id="fecha" type="date">
+                    </div>
+                    <div>
+                        <label>Comentario / observación:</label>
+                        <input id="comentario" type="text">
+                    </div>
+                    <div>
+                        <label>Estado:</label>
+                        <select id="estado">
+                            <option value="" selected disabled>--Seleccione una opción--</option>
+                            <option value="registrada">Registrada</option>
+                            <option value="en_revision">En revisión</option>
+                            <option value="aprobada">Aprobada</option>
+                            <option value="rechazada">Rechazada</option>
+                            <option value="finalizada">Finalizada</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label>Usuario responsable:</label>
+                        <input id="usuario_responsable" type="text">
+                    </div>
+
+                    <button type="submit" id="btnGuardar">Registrar seguimiento</button>
+                    <button type="button" id="btnCambiarEstado">Cambiar estado de la incapacidad</button>
+                    <button type="button" id="btnHistorial">Historial por incapacidad</button>
+                    <button type="reset" id="btnLimpiarSeguimiento">Limpiar formulario</button>
+                </form>
+            </fieldset>
+        </section>
+
+        <section>
+            <h3>Buscar en el historial</h3>
+
+            <fieldset>
+                <legend>Filtros de búsqueda</legend>
+                <div>
+                    <label>Incapacidad id:</label>
+                    <input id="filtroIncapacidad" type="text">
+                </div>
+                <div>
+                    <label>Estado:</label>
+                    <select id="filtroEstado">
+                        <option value="">Todos</option>
+                        <option value="registrada">Registrada</option>
+                        <option value="en_revision">En revisión</option>
+                        <option value="aprobada">Aprobada</option>
+                        <option value="rechazada">Rechazada</option>
+                        <option value="finalizada">Finalizada</option>
+                    </select>
+                </div>
+                <div>
+                    <label>Usuario responsable:</label>
+                    <input id="filtroResponsable" type="text">
+                </div>
+                <div>
+                    <label>Fecha desde:</label>
+                    <input id="filtroFechaDesde" type="date">
+                </div>
+                <div>
+                    <label>Fecha hasta:</label>
+                    <input id="filtroFechaHasta" type="date">
+                </div>
+
+                <button type="button" id="btnBuscarHistorial">Buscar</button>
+                <button type="button" id="btnLimpiarFiltrosHistorial">Limpiar filtros</button>
+            </fieldset>
+        </section>
+
+        <section>
+            <h3>Historial de seguimientos</h3>
+
+            <table id="tablaSeguimientos">
+                <thead>
+                    <tr>
+                        <th>Incapacidad</th>
+                        <th>Fecha</th>
+                        <th>Comentario / observación</th>
+                        <th>Estado</th>
+                        <th>Usuario responsable</th>
+                        <th>Creado</th>
+                        <th>Actualizado</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody id="tSeguimientos">
+                    <tr>
+                        <td>Cargando...</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <p id="sinSeguimientos"></p>
+        </section>
+
+        <section>
+            <h3>Mensajes del sistema</h3>
+            <pre id="resultado"></pre>
+        </section>
+    </main>
+
+    <footer>
+        <p>Gestión de Incapacidades</p>
+    </footer>
+
+    <script src="js/config.js"></script>
+    <script src="js/sesion.js"></script>
+    <script src="js/seguimiento.js"></script>
+</body>
+
+</html>
