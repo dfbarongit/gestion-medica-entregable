@@ -17,11 +17,11 @@ Content-Type: application/json
 
 ### Validar sesión (pega el token recibido)
 GET http://127.0.0.1:8000/auth/validate
-Authorization: Bearer bd8dd3f1fa492722b6394c5ff45b21bc5e6d6fd2a7eefb73e0b5802fe3fce5f0
+Authorization: Bearer 19007215e8cbdbde5a7c32fd7fa7b02178c27ca42091b4181380ba8b4855c0e0
 
 ### Cerrar sesión (después de esto, el paso 2 debe dar 401)
 POST http://127.0.0.1:8000/auth/logout
-Authorization: Bearer bd8dd3f1fa492722b6394c5ff45b21bc5e6d6fd2a7eefb73e0b5802fe3fce5f0
+Authorization: Bearer 19007215e8cbdbde5a7c32fd7fa7b02178c27ca42091b4181380ba8b4855c0e0
 
 ###hola mundo
 GET http://127.0.0.1:8000/
