@@ -79,7 +79,7 @@ async function validarSesionActual(mostrarMensaje) {
         }
         mostrarUsuarioActual();
         if (mostrarMensaje) {
-            mostrarMensaje('Sesión válida.');
+            //mostrarMensaje('Sesión válida.');
             //mostrarMensaje(JSON.stringify(datos, null, 2));
         }
         return true;

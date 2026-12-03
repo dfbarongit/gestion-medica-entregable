@@ -5,6 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Seguimiento | Gestión de Incapacidades</title>
+    <link rel="stylesheet" href="css/estilos.css">
 </head>
 
 <body>
@@ -32,7 +33,9 @@
         <h2>Seguimiento</h2>
         <p>Registro de observaciones, cambios de estado e historial de cada incapacidad.</p>
 
-        <section>
+        <details class="panel-formulario" open>
+            <summary>Datos del seguimiento</summary>
+            <section>
             <h3>Datos del seguimiento</h3>
             <p>Seleccione un seguimiento de la tabla para reutilizar sus datos en el formulario.</p>
 
@@ -73,7 +76,8 @@
                     <button type="reset" id="btnLimpiarSeguimiento">Limpiar formulario</button>
                 </form>
             </fieldset>
-        </section>
+            </section>
+        </details>
 
         <section>
             <h3>Buscar en el historial</h3>

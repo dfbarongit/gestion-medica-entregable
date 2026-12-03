@@ -5,6 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Incapacidades | Gestión de Incapacidades</title>
+    <link rel="stylesheet" href="css/estilos.css">
 </head>
 
 <body>
@@ -32,7 +33,9 @@
         <h2>Incapacidades</h2>
         <p>Consulta, registro, actualización y finalización de incapacidades.</p>
 
-        <section>
+        <details class="panel-formulario" open>
+            <summary>Datos de la incapacidad</summary>
+            <section>
             <h3>Datos de la incapacidad</h3>
             <p>Seleccione una incapacidad de la tabla para editarla o finalizarla.</p>
 
@@ -94,7 +97,8 @@
                     <button type="reset" id="btnLimpiarIncapacidad">Limpiar formulario</button>
                 </form>
             </fieldset>
-        </section>
+            </section>
+        </details>
 
         <section>
             <h3>Buscar incapacidades</h3>

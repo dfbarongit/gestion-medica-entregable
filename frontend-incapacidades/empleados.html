@@ -5,6 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Empleados | Gestión de Incapacidades</title>
+    <link rel="stylesheet" href="css/estilos.css">
 </head>
 
 <body>
@@ -31,7 +32,9 @@
     <main>
         <h2>Gestión de Empleados</h2>
 
-        <section>
+        <details class="panel-formulario" open>
+            <summary>Datos del empleado</summary>
+            <section>
 
             <fieldset>
                 <legend><strong id="titulo_form">Nuevo empleado</strong></legend>
@@ -84,7 +87,8 @@
                 </form>
             </fieldset>
             <!--  conectar estos botones con las peticiones fetch y mostrar la respuesta -->
-        </section>
+            </section>
+        </details>
 
         <section>
             <h3>Empleados registrados</h3>
