@@ -44,6 +44,18 @@ class EmpleadoRepository
         $response->getBody()->write($rows->toJson());
         return $response->withHeader("Content-Type", "application/json");
     }
+    public function getById(Request $request, Response $response, $args): Response
+    {
+        try {
+            $id = $args['id'];
+            $controller = new EmpleadosController();
+            $row = $controller->get_empleado($id);
+            $response->getBody()->write($row->toJson());
+            return $response->withHeader("Content-Type", "application/json");
+        } catch (ModelNotFoundException $ex) {
+            return $response->withStatus(404);
+        }
+    }
 
     public function update(Request $request, Response $response, $args): Response
     {

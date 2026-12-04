@@ -35,6 +35,10 @@ class EmpleadosController
         }
         return $query->get();
     }
+    function get_empleado(int $id): Empleado
+    {
+        return Empleado::findOrFail($id);
+    }
     function update(int $id, array $data): Empleado
     {
         $empleado = Empleado::findOrFail($id);

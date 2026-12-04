@@ -25,6 +25,9 @@ Content-Type: application/json
   "fecha_ingreso": "2024-07-14"
 }
 
+###Buscar empleado por id
+GET http://127.0.0.1:8002/empleados/4
+
 ###editar Empleado por id
 PUT http://127.0.0.1:8002/empleados/1
 Content-Type: application/json
