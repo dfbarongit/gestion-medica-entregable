@@ -68,28 +68,69 @@ pre {
   margin: 0;
 }
 
-.panel-formulario[open] {
+/* Cuando el formulario está abierto: centrado y flotante */
+.panel-formulario-open {
   position: fixed;
-  top: 0;
-  left: 0;
-  width: 50vw;
-  height: 100vh;
-  overflow: auto;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  
+  width: 90%;
+  max-width: 500px; /* Ancho máximo cómodo para el formulario */
+  max-height: 90vh; /* Evita que se salga de la pantalla en celulares */
+  overflow-y: auto; /* Permite hacer scroll interno si hay muchos campos */
+  
   background: #fff;
-  border-right: 1px solid #ccc;
-  padding: 16px;
-  z-index: 100;
+  border: 1px solid #ccc;
+  border-radius: 10px;
+  padding: 20px;
+  z-index: 1000;
+  
+  /* Sombra gigante que oscurece toda la pantalla de fondo */
+  box-shadow: 0 0 0 100vmax rgba(0, 0, 0, 0.6), 0 10px 25px rgba(0, 0, 0, 0.3);
+  z-index: 9999; 
 }
 
+.formulario-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 9998;
+  visibility: hidden;
+}
+
+.formulario-backdrop-visible {
+  visibility: visible;
+}
+
+.panel-formulario-close {
+  display: none; /* Oculta el contenido del formulario cuando está cerrado */
+}
+
+/* Estilo del botón/título para abrir y cerrar */
 .panel-formulario summary {
   cursor: pointer;
   font-size: 1.1em;
   font-weight: bold;
-  margin-bottom: 12px;
+  user-select: none;
 }
 
-body:has(.panel-formulario[open]) header,
-body:has(.panel-formulario[open]) main > :not(.panel-formulario),
-body:has(.panel-formulario[open]) footer {
-  margin-left: 50vw;
+/* Espaciado extra cuando está abierto */
+.panel-formulario[open] summary {
+  margin-bottom: 15px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #eee;
+}
+
+/* Opcional: mejora visual rápida para alinear tus inputs */
+.panel-formulario form div {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 10px;
+}
+
+.panel-formulario input,
+.panel-formulario select {
+  padding: 6px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
 }

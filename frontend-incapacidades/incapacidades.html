@@ -22,25 +22,24 @@
             <h2>Sesión</h2>
             <p>Usuario: <strong id="usuarioActual">No autenticado</strong></p>
             <p>
-                <button type="button" id="btnValidarSesion">Validar sesión</button>
                 <button type="button" id="btnCerrarSesion">Cerrar sesión</button>
-                <a href="auth.html">Iniciar sesión</a>
             </p>
         </section>
     </header>
 
     <main>
-        <h2>Incapacidades</h2>
-        <p>Consulta, registro, actualización y finalización de incapacidades.</p>
+        <h2>Gestión de Incapacidades</h2>
+         <button id="btnForm">Formulario</button>
+        <div id="formulario-backdrop" class="formulario-backdrop" aria-hidden="true"></div>
 
-        <details class="panel-formulario" open>
-            <summary>Datos de la incapacidad</summary>
+        <div class="panel-formulario-close" id="formulario-principal">
+            <summary>Datos del empleado</summary>
+
+            <button id="btnFormClose">Cerrar</button>
             <section>
-            <h3>Datos de la incapacidad</h3>
-            <p>Seleccione una incapacidad de la tabla para editarla o finalizarla.</p>
 
             <fieldset>
-                <legend>Información de la incapacidad</legend>
+                <legend><strong id="titulo_form">Nueva incapacidad</strong></legend>
                 <form action="">
                     <input id="id" type="text" hidden>
                     <div>
@@ -93,12 +92,11 @@
                     </div>
 
                     <button type="submit" id="btnGuardar">Guardar</button>
-                    <button type="button" id="btnFinalizar">Finalizar incapacidad</button>
                     <button type="reset" id="btnLimpiarIncapacidad">Limpiar formulario</button>
                 </form>
             </fieldset>
             </section>
-        </details>
+        </div>
 
         <section>
             <h3>Buscar incapacidades</h3>
@@ -168,11 +166,6 @@
             </table>
 
             <p id="sinIncapacidades"></p>
-        </section>
-
-        <section>
-            <h3>Mensajes del sistema</h3>
-            <pre id="resultado"></pre>
         </section>
     </main>
 

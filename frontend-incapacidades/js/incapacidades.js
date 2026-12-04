@@ -1,10 +1,14 @@
 const $ = (id) => document.getElementById(id);
 
-function mostrar(texto) {
-  $("resultado").textContent = texto;
-}
-
 function limpiarFormulario() {
+  $("titulo_form").textContent = "Nueva incapacidad";
+
+  $("id").disabled = false;
+  $("empleado_id").disabled = false;
+  $("tipo").disabled = false;
+  $("diagnostico_general").disabled = false;
+  $("entidad_medica").disabled = false;
+
   $("id").value = "";
   $("empleado_id").value = "";
   $("fecha_inicio").value = "";
@@ -23,7 +27,22 @@ function limpiarFiltros() {
   $("filtroEstado").value = "";
 }
 
-function cargarIncapacidadEnFormulario(incapacidad) {
+async function cargarIncapacidadEnFormulario(incapacidad) {
+  const empleado = await getEmpleado(incapacidad.empleado_id);
+  if (!empleado) {
+    alert("El empleado no existe o no se pudo obtener su información.");
+    return;
+  }
+  $("titulo_form").textContent =
+    "Editar Incapacidad" +
+    (empleado ? `: ${empleado.nombres} ${empleado.apellidos}` : "");
+
+  $("id").disabled = true;
+  $("empleado_id").disabled = true;
+  $("tipo").disabled = true;
+  $("diagnostico_general").disabled = true;
+  $("entidad_medica").disabled = true;
+
   $("id").value = incapacidad.id || "";
   $("empleado_id").value = incapacidad.empleado_id || "";
   $("fecha_inicio").value = incapacidad.fecha_inicio || "";
@@ -33,6 +52,18 @@ function cargarIncapacidadEnFormulario(incapacidad) {
   $("entidad_medica").value = incapacidad.entidad_medica || "";
   $("observaciones").value = incapacidad.observaciones || "";
   $("estado").value = incapacidad.estado || "";
+}
+
+async function getEmpleado(empleadoId) {
+  const empleado = await peticion(API.empleados + "/empleados/" + empleadoId, {
+    method: "GET",
+    headers: { "Content-Type": "application/json" },
+  });
+  if (!empleado) {
+    alert("El empleado no existe o no se pudo obtener su información.");
+    return null;
+  }
+  return empleado;
 }
 
 function mostrarIncapacidades(incapacidades) {
@@ -46,10 +77,13 @@ function mostrarIncapacidades(incapacidades) {
 
   $("sinIncapacidades").textContent = "";
 
-  incapacidades.forEach((incapacidad) => {
+  incapacidades.forEach(async (incapacidad) => {
     const fila = document.createElement("tr");
+
+    const empleado = await getEmpleado(incapacidad.empleado_id);
+
     fila.innerHTML = `
-            <td>${incapacidad.empleado_id || ""}</td>
+            <td>${empleado.nombres + " " + empleado.apellidos || ""}</td>
             <td>${incapacidad.fecha_inicio || ""}</td>
             <td>${incapacidad.fecha_fin || ""}</td>
             <td>${incapacidad.tipo || ""}</td>
@@ -58,21 +92,13 @@ function mostrarIncapacidades(incapacidades) {
             <td>${incapacidad.observaciones || ""}</td>
             <td>${incapacidad.estado || ""}</td>
             <td>${incapacidad.dias_incapacidad || ""}</td>
-            <td><button type="button" class="btnSeleccionar" data-id="${incapacidad.id || ""}">Seleccionar</button></td>
+            <td><button type="button" class="btnSeleccionar" data-id="${incapacidad.id || ""}">Editar</button></td>
         `;
-    tbody.appendChild(fila);
-  });
-
-  document.querySelectorAll(".btnSeleccionar").forEach((boton) => {
-    boton.addEventListener("click", () => {
-      const incapacidad = incapacidades.find(
-        (item) => String(item.id) === boton.dataset.id,
-      );
-      if (incapacidad) {
-        cargarIncapacidadEnFormulario(incapacidad);
-        mostrar("Incapacidad seleccionada. Puede actualizarla o finalizarla.");
-      }
+    fila.querySelector(".btnSeleccionar").addEventListener("click", () => {
+      cargarIncapacidadEnFormulario(incapacidad);
+      toggleFormulario();
     });
+    tbody.appendChild(fila);
   });
 }
 
@@ -81,8 +107,6 @@ async function peticion(url, opciones) {
   if (!autenticado) {
     return null;
   }
-
-  mostrar("Cargando...");
   try {
     const respuesta = await fetch(url, opciones);
     const texto = await respuesta.text();
@@ -93,17 +117,19 @@ async function peticion(url, opciones) {
       datos = texto;
     }
 
-    mostrar(JSON.stringify(datos, null, 2));
-
     if (respuesta.status === 401) {
       borrarSesion();
       mostrarUsuarioActual();
       window.location.href = "auth.html";
     }
+    if (!respuesta.ok || (datos && typeof datos === "object" && datos.error)) {
+      alert(datos?.error || `Error HTTP ${respuesta.status}`);
+      return null;
+    }
 
     return datos;
   } catch (error) {
-    mostrar("Error: " + error.message);
+    alert("Error: " + error.message);
     return null;
   }
 }
@@ -181,6 +207,10 @@ async function guardarIncapacidad(evento) {
 
   const id = $("id").value.trim();
   try {
+    if ($("fecha_inicio").value.trim() > $("fecha_fin").value.trim()) {
+      alert("La fecha de inicio no puede ser posterior a la fecha de fin.");
+      return;
+    }
     if (id === "") {
       await peticion(API.incapacidades + "/incapacidades", {
         method: "POST",
@@ -202,30 +232,15 @@ async function guardarIncapacidad(evento) {
   } catch (error) {
     alert("Error al guardar la incapacidad: " + error.message);
   }
-
-  listarIncapacidades();
+  $("tEmpleados").innerHTML = "Cargando registros...";
+  await listarIncapacidades();
+  toggleFormulario();
 }
 
 $("btnGuardar").form.addEventListener("submit", guardarIncapacidad);
 
-$("btnFinalizar").addEventListener("click", async () => {
-  const id = $("id").value.trim();
-  if (id === "") {
-    mostrar("Debe seleccionar una incapacidad para finalizarla.");
-    return;
-  }
-
-  await peticion(API.incapacidades + "/incapacidades/finalizar/" + id, {
-    method: "PUT",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ estado: "finalizada" }),
-  });
-  listarIncapacidades();
-});
-
 $("btnLimpiarIncapacidad").addEventListener("click", () => {
   limpiarFormulario();
-  $("resultado").textContent = "";
 });
 
 $("btnBuscar").addEventListener("click", listarIncapacidades);
@@ -235,15 +250,8 @@ $("btnLimpiarFiltros").addEventListener("click", () => {
   listarIncapacidades();
 });
 
-$("btnValidarSesion").addEventListener("click", async () => {
-  const valida = await validarSesionActual(mostrar);
-  if (valida === false) {
-    window.location.href = "auth.html";
-  }
-});
-
 $("btnCerrarSesion").addEventListener("click", async () => {
-  await cerrarSesionActual(mostrar);
+  await cerrarSesionActual(alert);
 });
 
 document.addEventListener("DOMContentLoaded", async () => {
@@ -254,4 +262,51 @@ document.addEventListener("DOMContentLoaded", async () => {
   }
   listarEmpleados();
   listarIncapacidades();
+});
+
+//logica css
+function actualizarFondoFormulario() {
+  const formularioAbierto = $("formulario-principal").classList.contains(
+    "panel-formulario-open",
+  );
+  $("formulario-backdrop").classList.toggle(
+    "formulario-backdrop-visible",
+    formularioAbierto,
+  );
+  document
+    .querySelectorAll(
+      "header, footer, main > :not(#formulario-principal):not(#formulario-backdrop)",
+    )
+    .forEach((elemento) => {
+      elemento.inert = formularioAbierto;
+    });
+
+  if (formularioAbierto) {
+    $("empleado_id").focus();
+  } else {
+    $("btnForm").focus();
+  }
+}
+
+function toggleFormulario() {
+  if ($("formulario-principal").classList.contains("panel-formulario-close")) {
+    $("formulario-principal").classList.replace(
+      "panel-formulario-close",
+      "panel-formulario-open",
+    );
+  } else {
+    $("formulario-principal").classList.replace(
+      "panel-formulario-open",
+      "panel-formulario-close",
+    );
+  }
+  actualizarFondoFormulario();
+}
+
+$("btnForm").addEventListener("click", () => {
+  toggleFormulario();
+});
+$("btnFormClose").addEventListener("click", () => {
+  toggleFormulario();
+  limpiarFormulario();
 });

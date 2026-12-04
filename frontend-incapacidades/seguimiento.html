@@ -22,29 +22,30 @@
             <h2>Sesión</h2>
             <p>Usuario: <strong id="usuarioActual">No autenticado</strong></p>
             <p>
-                <button type="button" id="btnValidarSesion">Validar sesión</button>
                 <button type="button" id="btnCerrarSesion">Cerrar sesión</button>
-                <a href="auth.html">Iniciar sesión</a>
             </p>
         </section>
     </header>
 
     <main>
-        <h2>Seguimiento</h2>
-        <p>Registro de observaciones, cambios de estado e historial de cada incapacidad.</p>
+        <h2>Gestión de Seguimiento</h2>
+         <button id="btnForm">Formulario</button>
+        <div id="formulario-backdrop" class="formulario-backdrop" aria-hidden="true"></div>
 
-        <details class="panel-formulario" open>
-            <summary>Datos del seguimiento</summary>
+        <div class="panel-formulario-close" id="formulario-principal">
+            <summary>Datos del empleado</summary>
+
+            <button id="btnFormClose">Cerrar</button>
             <section>
-            <h3>Datos del seguimiento</h3>
-            <p>Seleccione un seguimiento de la tabla para reutilizar sus datos en el formulario.</p>
 
             <fieldset>
-                <legend>Información del seguimiento</legend>
+                <legend><strong id="titulo_form">Nuevo seguimiento</strong></legend>
                 <form action="">
                     <div>
-                        <label>Incapacidad id:</label>
-                        <input id="incapacidad_id" type="text">
+                        <label>Incapacidad:</label>
+                        <select id="incapacidad_id">
+                            <option value="" selected disabled>--Seleccione una opción--</option>
+                        </select>
                     </div>
                     <div>
                         <label>Fecha:</label>
@@ -67,17 +68,16 @@
                     </div>
                     <div>
                         <label>Usuario responsable:</label>
-                        <input id="usuario_responsable" type="text">
+                        <input id="usuario_responsable_nombre" type="text" disabled>
+                        <input id="usuario_responsable" type="hidden">
                     </div>
 
                     <button type="submit" id="btnGuardar">Registrar seguimiento</button>
-                    <button type="button" id="btnCambiarEstado">Cambiar estado de la incapacidad</button>
-                    <button type="button" id="btnHistorial">Historial por incapacidad</button>
                     <button type="reset" id="btnLimpiarSeguimiento">Limpiar formulario</button>
                 </form>
             </fieldset>
             </section>
-        </details>
+        </div>
 
         <section>
             <h3>Buscar en el historial</h3>
@@ -85,8 +85,10 @@
             <fieldset>
                 <legend>Filtros de búsqueda</legend>
                 <div>
-                    <label>Incapacidad id:</label>
-                    <input id="filtroIncapacidad" type="text">
+                    <label>Incapacidad:</label>
+                    <select id="filtroIncapacidad">
+                        <option value="">Todas</option>
+                    </select>
                 </div>
                 <div>
                     <label>Estado:</label>
@@ -101,15 +103,9 @@
                 </div>
                 <div>
                     <label>Usuario responsable:</label>
-                    <input id="filtroResponsable" type="text">
-                </div>
-                <div>
-                    <label>Fecha desde:</label>
-                    <input id="filtroFechaDesde" type="date">
-                </div>
-                <div>
-                    <label>Fecha hasta:</label>
-                    <input id="filtroFechaHasta" type="date">
+                    <select id="filtroResponsable">
+                        <option value="">Todos</option>
+                    </select>
                 </div>
 
                 <button type="button" id="btnBuscarHistorial">Buscar</button>
@@ -128,8 +124,6 @@
                         <th>Comentario / observación</th>
                         <th>Estado</th>
                         <th>Usuario responsable</th>
-                        <th>Creado</th>
-                        <th>Actualizado</th>
                         <th>Acciones</th>
                     </tr>
                 </thead>
@@ -141,11 +135,6 @@
             </table>
 
             <p id="sinSeguimientos"></p>
-        </section>
-
-        <section>
-            <h3>Mensajes del sistema</h3>
-            <pre id="resultado"></pre>
         </section>
     </main>
 

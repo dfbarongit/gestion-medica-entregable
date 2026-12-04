@@ -1,39 +1,131 @@
 const $ = (id) => document.getElementById(id);
 
-function mostrar(texto) {
-    $('resultado').textContent = texto;
+let incapacidades = [];
+let usuariosAuth = [];
+
+function nombreUsuario(usuario) {
+    return usuario.nombre || usuario.usuario || usuario.correo || '';
 }
 
 function responsableSesion() {
     const usuario = obtenerUsuario();
-    if (usuario && (usuario.id || usuario.usuario)) {
-        return usuario.id || usuario.usuario;
+    if (usuario) {
+        return usuario.usuario || usuario.correo || String(usuario.id || '');
     }
     return '';
 }
 
+function responsableSesionNombre() {
+    const usuario = obtenerUsuario();
+    if (!usuario) {
+        return '';
+    }
+    return nombreUsuario(usuario) || String(usuario.id || usuario.usuario || '');
+}
+
+function aplicarResponsableSesion() {
+    $('usuario_responsable').value = responsableSesion();
+    $('usuario_responsable_nombre').value = responsableSesionNombre();
+}
+
+function textoIncapacidad(incapacidad) {
+    const empleado = incapacidad.empleado_nombre || ('Empleado ' + (incapacidad.empleado_id || ''));
+    const diagnostico = incapacidad.diagnostico_general || 'Sin diagnóstico';
+    return empleado + ' - ' + diagnostico;
+}
+
+function textoIncapacidadPorId(id) {
+    const incapacidad = incapacidades.find((item) => String(item.id) === String(id));
+    return incapacidad ? textoIncapacidad(incapacidad) : ('Incapacidad ' + (id || ''));
+}
+
 function limpiarFormulario() {
+    $('titulo_form').textContent = 'Nuevo seguimiento';
     $('incapacidad_id').value = '';
     $('fecha').value = '';
     $('comentario').value = '';
     $('estado').value = '';
-    $('usuario_responsable').value = responsableSesion();
+    aplicarResponsableSesion();
 }
 
 function limpiarFiltros() {
     $('filtroIncapacidad').value = '';
     $('filtroEstado').value = '';
     $('filtroResponsable').value = '';
-    $('filtroFechaDesde').value = '';
-    $('filtroFechaHasta').value = '';
 }
 
 function cargarSeguimientoEnFormulario(seguimiento) {
+    $('titulo_form').textContent = 'Editar seguimiento: ' + textoIncapacidadPorId(seguimiento.incapacidad_id);
     $('incapacidad_id').value = seguimiento.incapacidad_id || '';
     $('fecha').value = seguimiento.fecha || '';
     $('comentario').value = seguimiento.comentario || '';
     $('estado').value = seguimiento.estado || '';
-    $('usuario_responsable').value = seguimiento.usuario_responsable || '';
+    aplicarResponsableSesion();
+}
+
+function llenarSelectIncapacidades(select, textoInicial, deshabilitarInicial) {
+    const valorActual = select.value;
+
+    select.innerHTML = '';
+
+    const inicial = document.createElement('option');
+    inicial.value = '';
+    inicial.textContent = textoInicial;
+    inicial.disabled = deshabilitarInicial;
+    inicial.selected = true;
+    select.appendChild(inicial);
+
+    incapacidades.forEach((incapacidad) => {
+        const opcion = document.createElement('option');
+        opcion.value = incapacidad.id;
+        opcion.textContent = textoIncapacidad(incapacidad);
+        select.appendChild(opcion);
+    });
+
+    select.value = valorActual;
+}
+
+async function cargarDatosIncapacidades() {
+    const empleados = await peticion(API.empleados + '/empleados');
+    const lista = await peticion(API.incapacidades + '/incapacidades');
+
+    const nombresEmpleados = {};
+    if (Array.isArray(empleados)) {
+        empleados.forEach((empleado) => {
+            nombresEmpleados[empleado.id] = (empleado.nombres || '') + ' ' + (empleado.apellidos || '');
+        });
+    }
+
+    incapacidades = Array.isArray(lista)
+        ? lista.map((incapacidad) => ({
+            ...incapacidad,
+            empleado_nombre: nombresEmpleados[incapacidad.empleado_id] || ('Empleado ' + (incapacidad.empleado_id || ''))
+        }))
+        : [];
+
+    llenarSelectIncapacidades($('incapacidad_id'), '--Seleccione una opción--', true);
+    llenarSelectIncapacidades($('filtroIncapacidad'), 'Todas', false);
+}
+
+async function cargarUsuariosAuth() {
+    const lista = await peticion(API.auth + '/auth/usuarios', {
+        headers: { 'Authorization': 'Bearer ' + obtenerToken() }
+    });
+    usuariosAuth = Array.isArray(lista) ? lista : [];
+
+    const select = $('filtroResponsable');
+    const valorActual = select.value;
+
+    select.innerHTML = '<option value="">Todos</option>';
+
+    usuariosAuth.forEach((usuario) => {
+        const opcion = document.createElement('option');
+        opcion.value = usuario.id;
+        opcion.textContent = nombreUsuario(usuario);
+        select.appendChild(opcion);
+    });
+
+    select.value = valorActual;
 }
 
 function mostrarSeguimientos(seguimientos) {
@@ -50,14 +142,12 @@ function mostrarSeguimientos(seguimientos) {
     seguimientos.forEach((seguimiento) => {
         const fila = document.createElement('tr');
         fila.innerHTML = `
-            <td>${seguimiento.incapacidad_id || ''}</td>
+            <td>${textoIncapacidadPorId(seguimiento.incapacidad_id)}</td>
             <td>${seguimiento.fecha || ''}</td>
             <td>${seguimiento.comentario || ''}</td>
             <td>${seguimiento.estado || ''}</td>
             <td>${seguimiento.usuario_responsable || ''}</td>
-            <td>${seguimiento.created_at || ''}</td>
-            <td>${seguimiento.updated_at || ''}</td>
-            <td><button type="button" class="btnSeleccionar" data-id="${seguimiento.id || ''}">Seleccionar</button></td>
+            <td><button type="button" class="btnSeleccionar" data-id="${seguimiento.id || ''}">Editar</button></td>
         `;
         tbody.appendChild(fila);
     });
@@ -67,7 +157,7 @@ function mostrarSeguimientos(seguimientos) {
             const seguimiento = seguimientos.find((item) => String(item.id) === boton.dataset.id);
             if (seguimiento) {
                 cargarSeguimientoEnFormulario(seguimiento);
-                mostrar('Seguimiento seleccionado en el formulario.');
+                toggleFormulario();
             }
         });
     });
@@ -79,7 +169,6 @@ async function peticion(url, opciones) {
         return null;
     }
 
-    mostrar('Cargando...');
     try {
         const respuesta = await fetch(url, opciones);
         const texto = await respuesta.text();
@@ -90,17 +179,19 @@ async function peticion(url, opciones) {
             datos = texto;
         }
 
-        mostrar(JSON.stringify(datos, null, 2));
-
         if (respuesta.status === 401) {
             borrarSesion();
             mostrarUsuarioActual();
             window.location.href = 'auth.html';
         }
+        if (!respuesta.ok || (datos && typeof datos === 'object' && datos.error)) {
+            alert(datos?.error || `Error HTTP ${respuesta.status}`);
+            return null;
+        }
 
         return datos;
     } catch (error) {
-        mostrar('Error: ' + error.message);
+        alert('Error: ' + error.message);
         return null;
     }
 }
@@ -114,14 +205,22 @@ function valoresSeguimiento() {
     };
 }
 
+function valorFiltroResponsable() {
+    const id = $('filtroResponsable').value.trim();
+    if (id === '') {
+        return '';
+    }
+
+    const usuario = usuariosAuth.find((item) => String(item.id) === id);
+    return usuario ? (usuario.usuario || usuario.correo || id) : id;
+}
+
 function queryFiltros() {
     const parametros = new URLSearchParams();
     [
         ['incapacidad_id', $('filtroIncapacidad').value.trim()],
         ['estado', $('filtroEstado').value.trim()],
-        ['usuario_responsable', $('filtroResponsable').value.trim()],
-        ['fecha_desde', $('filtroFechaDesde').value.trim()],
-        ['fecha_hasta', $('filtroFechaHasta').value.trim()]
+        ['usuario_responsable', valorFiltroResponsable()]
     ].forEach(([campo, valor]) => {
         if (valor !== '') {
             parametros.append(campo, valor);
@@ -141,7 +240,7 @@ async function listarSeguimientos() {
 
 function validarSeguimiento() {
     const campos = [
-        ['incapacidad_id', 'Debe indicar el id de la incapacidad.'],
+        ['incapacidad_id', 'Debe seleccionar una incapacidad.'],
         ['fecha', 'Debe indicar la fecha del seguimiento.'],
         ['comentario', 'Debe escribir un comentario.'],
         ['estado', 'Debe seleccionar un estado.'],
@@ -150,13 +249,13 @@ function validarSeguimiento() {
 
     for (const [campo, mensaje] of campos) {
         if ($(campo).value.trim() === '') {
-            mostrar(mensaje);
+            alert(mensaje);
             return false;
         }
     }
 
     if (Number.isNaN(Date.parse($('fecha').value))) {
-        mostrar('La fecha del seguimiento no es válida.');
+        alert('La fecha del seguimiento no es válida.');
         return false;
     }
 
@@ -172,7 +271,7 @@ async function registrarSeguimiento(evento) {
 
     const incapacidadId = $('incapacidad_id').value.trim();
 
-    await peticion(API.seguimiento + '/seguimientos', {
+    const resultado = await peticion(API.seguimiento + '/seguimientos', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -181,38 +280,16 @@ async function registrarSeguimiento(evento) {
         })
     });
 
-    listarSeguimientos();
+    if (resultado === null) {
+        return;
+    }
+
+    limpiarFormulario();
+    await listarSeguimientos();
+    toggleFormulario();
 }
 
 $('btnGuardar').form.addEventListener('submit', registrarSeguimiento);
-
-$('btnCambiarEstado').addEventListener('click', async () => {
-    if (!validarSeguimiento()) {
-        return;
-    }
-
-    const incapacidadId = $('incapacidad_id').value.trim();
-
-    await peticion(API.seguimiento + '/incapacidades/' + incapacidadId + '/estado', {
-        method: 'PUT',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(valoresSeguimiento())
-    });
-    listarSeguimientos();
-});
-
-$('btnHistorial').addEventListener('click', async () => {
-    const incapacidadId = $('incapacidad_id').value.trim();
-    if (incapacidadId === '') {
-        mostrar('Debe indicar el id de la incapacidad.');
-        return;
-    }
-
-    const datos = await peticion(API.seguimiento + '/incapacidades/' + incapacidadId + '/seguimientos');
-    if (Array.isArray(datos)) {
-        mostrarSeguimientos(datos);
-    }
-});
 
 $('btnBuscarHistorial').addEventListener('click', listarSeguimientos);
 
@@ -224,18 +301,10 @@ $('btnLimpiarFiltrosHistorial').addEventListener('click', () => {
 $('btnGuardar').form.addEventListener('reset', (evento) => {
     evento.preventDefault();
     limpiarFormulario();
-    $('resultado').textContent = '';
-});
-
-$('btnValidarSesion').addEventListener('click', async () => {
-    const valida = await validarSesionActual(mostrar);
-    if (valida === false) {
-        window.location.href = 'auth.html';
-    }
 });
 
 $('btnCerrarSesion').addEventListener('click', async () => {
-    await cerrarSesionActual(mostrar);
+    await cerrarSesionActual();
 });
 
 document.addEventListener('DOMContentLoaded', async () => {
@@ -245,7 +314,57 @@ document.addEventListener('DOMContentLoaded', async () => {
         return;
     }
 
-    $('usuario_responsable').value = responsableSesion();
+    aplicarResponsableSesion();
 
+    await cargarDatosIncapacidades();
+    await cargarUsuariosAuth();
     listarSeguimientos();
+});
+
+//logica css
+function actualizarFondoFormulario() {
+  const formularioAbierto = $("formulario-principal").classList.contains(
+    "panel-formulario-open",
+  );
+  $("formulario-backdrop").classList.toggle(
+    "formulario-backdrop-visible",
+    formularioAbierto,
+  );
+  document
+    .querySelectorAll(
+      "header, footer, main > :not(#formulario-principal):not(#formulario-backdrop)",
+    )
+    .forEach((elemento) => {
+      elemento.inert = formularioAbierto;
+    });
+
+  if (formularioAbierto) {
+    $("incapacidad_id").focus();
+  } else {
+    $("btnForm").focus();
+  }
+}
+
+function toggleFormulario() {
+  if ($("formulario-principal").classList.contains("panel-formulario-close")) {
+    $("formulario-principal").classList.replace(
+      "panel-formulario-close",
+      "panel-formulario-open",
+    );
+  } else {
+    $("formulario-principal").classList.replace(
+      "panel-formulario-open",
+      "panel-formulario-close",
+    );
+  }
+  actualizarFondoFormulario();
+}
+
+$("btnForm").addEventListener("click", () => {
+  toggleFormulario();
+});
+
+$("btnFormClose").addEventListener("click", () => {
+  limpiarFormulario();
+  toggleFormulario();
 });

@@ -22,7 +22,6 @@
             <h2>Sesión</h2>
             <p>Usuario: <strong id="usuarioActual">No autenticado</strong></p>
             <p>
-                <button type="button" id="btnValidarSesion">Validar sesión</button>
                 <button type="button" id="btnCerrarSesion">Cerrar sesión</button>
             </p>
             <!-- TODO: validar el token del usuario antes de habilitar las operaciones de esta página. -->
@@ -32,8 +31,13 @@
     <main>
         <h2>Gestión de Empleados</h2>
 
-        <details class="panel-formulario" open>
+        <button id="btnForm">Formulario</button>
+        <div id="formulario-backdrop" class="formulario-backdrop" aria-hidden="true"></div>
+
+        <div class="panel-formulario-close" id="formulario-principal">
             <summary>Datos del empleado</summary>
+
+            <button id="btnFormClose">Cerrar</button>
             <section>
 
             <fieldset>
@@ -53,7 +57,6 @@
                         <input id="documento" type="number" required>
                     </div>
                     <div>
-
                         <label>Correo: </label>
                         <input id="correo" type="text" required>
                     </div>
@@ -88,7 +91,7 @@
             </fieldset>
             <!--  conectar estos botones con las peticiones fetch y mostrar la respuesta -->
             </section>
-        </details>
+        </div>
 
         <section>
             <h3>Empleados registrados</h3>

@@ -68,6 +68,7 @@ function mostrarEmpleados(empleados) {
       );
       if (empleado) {
         cargarEmpleadoEnFormulario(empleado);
+        toggleFormulario();
       }
     });
   });
@@ -162,6 +163,7 @@ async function guardarEmpleado(evento) {
   $("tEmpleados").innerHTML = "Cargando registros...";
   limpiarFormulario();
   await listarEmpleados();
+  toggleFormulario();
 }
 
 $("btnEditar").form.addEventListener("submit", guardarEmpleado);
@@ -184,13 +186,6 @@ $("form_filtros").addEventListener("reset", (evento) => {
   listarEmpleados();
 });
 
-$("btnValidarSesion").addEventListener("click", async () => {
-  const valida = await validarSesionActual(alert);
-  if (valida === false) {
-    window.location.href = "auth.html";
-  }
-});
-
 $("btnCerrarSesion").addEventListener("click", async () => {
   await cerrarSesionActual(alert);
 });
@@ -202,4 +197,51 @@ document.addEventListener("DOMContentLoaded", async () => {
     return;
   }
   listarEmpleados();
+});
+
+//logica css
+function actualizarFondoFormulario() {
+  const formularioAbierto = $("formulario-principal").classList.contains(
+    "panel-formulario-open",
+  );
+  $("formulario-backdrop").classList.toggle(
+    "formulario-backdrop-visible",
+    formularioAbierto,
+  );
+  document
+    .querySelectorAll(
+      "header, footer, main > :not(#formulario-principal):not(#formulario-backdrop)",
+    )
+    .forEach((elemento) => {
+      elemento.inert = formularioAbierto;
+    });
+
+  if (formularioAbierto) {
+    $("nombres").focus();
+  } else {
+    $("btnForm").focus();
+  }
+}
+
+function toggleFormulario() {
+  if ($("formulario-principal").classList.contains("panel-formulario-close")) {
+    $("formulario-principal").classList.replace(
+      "panel-formulario-close",
+      "panel-formulario-open",
+    );
+  } else {
+    $("formulario-principal").classList.replace(
+      "panel-formulario-open",
+      "panel-formulario-close",
+    );
+  }
+  actualizarFondoFormulario();
+}
+
+$("btnForm").addEventListener("click", () => {
+  toggleFormulario();
+});
+$("btnFormClose").addEventListener("click", () => {
+  limpiarFormulario();
+  toggleFormulario();
 });
