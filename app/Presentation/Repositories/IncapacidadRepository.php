@@ -13,22 +13,25 @@ class IncapacidadRepository
 {
 
     public function create(Request $request, Response $response, $args): Response
-{
-    try {
-        $body = $request->getBody()->getContents();
-        $data = json_decode($body, true);
-        $controller = new IncapacidadController();
-        $row = $controller->create($data);
-        $response->getBody()->write($row->toJson());
-        return $response->withStatus(201)->withHeader("Content-Type", "application/json");
-    } catch (DomainException $ex) {
-        // 409 Conflict: cuando se cruzan las fechas
-        return $response->withStatus(409, "Ya existe una incapacidad para este empleado que sobreescribe las fechas indicadas");
-    } catch (Exception $ex) {
-        // 400 Bad Request: si faltan datos o fecha_inicio > fecha_fin
-        return $response->withStatus(400);
+    {
+        try {
+            $body = $request->getBody()->getContents();
+            $data = json_decode($body, true);
+            $controller = new IncapacidadController();
+            $row = $controller->create($data);
+            $response->getBody()->write($row->toJson());
+            return $response->withStatus(201)->withHeader("Content-Type", "application/json");
+        } catch (DomainException $ex) {
+            // 409 Conflict: cuando se cruzan las fechas
+            $response->getBody()->write(json_encode([
+                    "error" => "Ya existe una incapacidad para el empleado en el rango de fechas proporcionado."
+                ]));
+            return $response->withStatus(409)->withHeader("Content-Type", "application/json");
+        } catch (Exception $ex) {
+            // 400 Bad Request: si faltan datos o fecha_inicio > fecha_fin
+            return $response->withStatus(400)->withHeader("Content-Type", "application/json");
+        }
     }
-}
 
     public function get(Request $request, Response $response, $args): Response
     {

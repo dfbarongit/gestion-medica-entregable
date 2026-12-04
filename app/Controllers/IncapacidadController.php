@@ -73,25 +73,25 @@ class IncapacidadController
     }
 
     private function validaciones(array $data): void
-{
-    $empleado_id = $data["empleado_id"];
-    $fecha_inicio = $data["fecha_inicio"];
-    $fecha_fin = $data["fecha_fin"];
+    {
+        $empleado_id = $data["empleado_id"];
+        $fecha_inicio = $data["fecha_inicio"];
+        $fecha_fin = $data["fecha_fin"];
 
-    if ($fecha_inicio > $fecha_fin) {
-        throw new Exception("La fecha de inicio no puede ser mayor a la fecha de fin");
+        if ($fecha_inicio > $fecha_fin) {
+            throw new Exception("La fecha de inicio no puede ser mayor a la fecha de fin");
+        }
+
+        // Solo validamos el cruce de fechas para ese empleado
+        $existeCruce = Incapacidad::where('empleado_id', $empleado_id)
+            ->whereDate('fecha_inicio', '<=', $fecha_fin)
+            ->whereDate('fecha_fin', '>=', $fecha_inicio)
+            ->exists();
+
+        if ($existeCruce) {
+            throw new DomainException("Ya existe una incapacidad para el empleado sobre la fecha indicada");
+        }
     }
-
-    // Solo validamos el cruce de fechas para ese empleado
-    $existeCruce = Incapacidad::where('empleado_id', $empleado_id)
-        ->whereDate('fecha_inicio', '<=', $fecha_fin)
-        ->whereDate('fecha_fin', '>=', $fecha_inicio)
-        ->exists();
-
-    if ($existeCruce) {
-        throw new DomainException("Ya existe una incapacidad para el empleado sobre la fecha indicada");
-    }
-}
 
     function setEstado(int $id): Incapacidad
     {
