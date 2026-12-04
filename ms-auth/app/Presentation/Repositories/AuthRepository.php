@@ -106,4 +106,11 @@ class AuthRepository
 
         return $response->withStatus(200)->withHeader('Content-Type', 'application/json');
     }
+
+    public function getUsuarios(Request $request, Response $response): Response
+    {
+        $usuarios = User::select('id', 'usuario', 'nombre', 'correo')->get();
+        $response->getBody()->write($usuarios->toJson());
+        return $response->withHeader('Content-Type', 'application/json');
+    }
 }

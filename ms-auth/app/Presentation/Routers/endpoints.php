@@ -15,4 +15,5 @@ return function (App $app) {
     // Protegidas
     $app->post('/auth/logout', [AuthRepository::class, 'logout'])->add($authMiddleware);
     $app->get('/auth/validate', [AuthRepository::class, 'validate'])->add($authMiddleware);
+    $app->get('/auth/usuarios', [AuthRepository::class, 'getUsuarios'])->add($authMiddleware);
 };
