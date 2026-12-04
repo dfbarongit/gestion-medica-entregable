@@ -13,6 +13,7 @@ return function (App $app) {
     
     $app->post('/empleados', [EmpleadoRepository::class, 'create']);
     $app->get('/empleados', [EmpleadoRepository::class, 'get']);
+    $app->get('/empleados/{id}', [EmpleadoRepository::class, 'getById']);
     $app->put('/empleados/{id}', [EmpleadoRepository::class, 'update']);
     $app->put('/empleados/{id}/estado', [EmpleadoRepository::class, 'setEstado']);
 };
