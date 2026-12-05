@@ -10,16 +10,18 @@
 
 <body>
     <header>
-        <h1>Gestión de Incapacidades</h1>
+        <div class="vinculos">
 
-        <nav aria-label="Navegación principal">
-            <a href="empleados.html">Empleados</a>
-            <a href="incapacidades.html">Incapacidades</a>
-            <a href="seguimiento.html" aria-current="page">Seguimiento</a>
-        </nav>
+            <h1>Gestión de Incapacidades</h1>
+            
+            <nav aria-label="Navegación principal">
+                <a href="empleados.html">Empleados</a>
+                <a href="incapacidades.html">Incapacidades</a>
+                <a href="seguimiento.html" aria-current="page">Seguimiento</a>
+            </nav>
+        </div>
 
         <section id="sesion">
-            <h2>Sesión</h2>
             <p>Usuario: <strong id="usuarioActual">No autenticado</strong></p>
             <p>
                 <button type="button" id="btnCerrarSesion">Cerrar sesión</button>
@@ -28,8 +30,11 @@
     </header>
 
     <main>
-        <h2>Gestión de Seguimiento</h2>
-         <button id="btnForm">Formulario</button>
+        <div class="subtitulo">
+
+            <h2>Gestión de Seguimiento</h2>
+            <button id="btnForm">Nuevo seguimiento</button>
+        </div>
         <div id="formulario-backdrop" class="formulario-backdrop" aria-hidden="true"></div>
 
         <div class="panel-formulario-close" id="formulario-principal">
@@ -38,59 +43,58 @@
             <button id="btnFormClose">Cerrar</button>
             <section>
 
-            <fieldset>
-                <legend><strong id="titulo_form">Nuevo seguimiento</strong></legend>
-                <form action="">
-                    <div>
-                        <label>Incapacidad:</label>
-                        <select id="incapacidad_id">
-                            <option value="" selected disabled>--Seleccione una opción--</option>
-                        </select>
-                    </div>
-                    <div>
-                        <label>Fecha:</label>
-                        <input id="fecha" type="date">
-                    </div>
-                    <div>
-                        <label>Comentario / observación:</label>
-                        <input id="comentario" type="text">
-                    </div>
-                    <div>
-                        <label>Estado:</label>
-                        <select id="estado">
-                            <option value="" selected disabled>--Seleccione una opción--</option>
-                            <option value="registrada">Registrada</option>
-                            <option value="en_revision">En revisión</option>
-                            <option value="aprobada">Aprobada</option>
-                            <option value="rechazada">Rechazada</option>
-                            <option value="finalizada">Finalizada</option>
-                        </select>
-                    </div>
-                    <div>
-                        <label>Usuario responsable:</label>
-                        <input id="usuario_responsable_nombre" type="text" disabled>
-                        <input id="usuario_responsable" type="hidden">
-                    </div>
+                <fieldset>
+                    <legend><strong id="titulo_form">Nuevo seguimiento</strong></legend>
+                    <form action="">
+                        <div>
+                            <label>Incapacidad:</label>
+                            <select id="incapacidad_id">
+                                <option value="" selected disabled>--Seleccione una opción--</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label>Fecha:</label>
+                            <input id="fecha" type="date">
+                        </div>
+                        <div>
+                            <label>Comentario / observación:</label>
+                            <input id="comentario" type="text">
+                        </div>
+                        <div>
+                            <label>Estado:</label>
+                            <select id="estado">
+                                <option value="" selected disabled>--Seleccione una opción--</option>
+                                <option value="registrada">Registrada</option>
+                                <option value="en_revision">En revisión</option>
+                                <option value="aprobada">Aprobada</option>
+                                <option value="rechazada">Rechazada</option>
+                                <option value="finalizada">Finalizada</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label>Usuario responsable:</label>
+                            <input id="usuario_responsable_nombre" type="text" disabled>
+                            <input id="usuario_responsable" type="hidden">
+                        </div>
 
-                    <button type="submit" id="btnGuardar">Registrar seguimiento</button>
-                    <button type="reset" id="btnLimpiarSeguimiento">Limpiar formulario</button>
-                </form>
-            </fieldset>
+                        <button type="submit" id="btnGuardar">Registrar seguimiento</button>
+                        <button type="reset" id="btnLimpiarSeguimiento">Limpiar formulario</button>
+                    </form>
+                </fieldset>
             </section>
         </div>
 
         <section>
-            <h3>Buscar en el historial</h3>
 
-            <fieldset>
-                <legend>Filtros de búsqueda</legend>
-                <div>
+
+            <div class="div-filtros">
+                <h4>Filtros de búsqueda</h4>
+                <form class="form-filtros" action="">
+
                     <label>Incapacidad:</label>
                     <select id="filtroIncapacidad">
                         <option value="">Todas</option>
                     </select>
-                </div>
-                <div>
                     <label>Estado:</label>
                     <select id="filtroEstado">
                         <option value="">Todos</option>
@@ -100,20 +104,16 @@
                         <option value="rechazada">Rechazada</option>
                         <option value="finalizada">Finalizada</option>
                     </select>
-                </div>
-                <div>
                     <label>Usuario responsable:</label>
                     <select id="filtroResponsable">
                         <option value="">Todos</option>
                     </select>
-                </div>
+                    
+                    <button type="button" id="btnBuscarHistorial">Buscar</button>
+                    <button type="button" id="btnLimpiarFiltrosHistorial">Limpiar filtros</button>
+                </form>
+            </div>
 
-                <button type="button" id="btnBuscarHistorial">Buscar</button>
-                <button type="button" id="btnLimpiarFiltrosHistorial">Limpiar filtros</button>
-            </fieldset>
-        </section>
-
-        <section>
             <h3>Historial de seguimientos</h3>
 
             <table id="tablaSeguimientos">

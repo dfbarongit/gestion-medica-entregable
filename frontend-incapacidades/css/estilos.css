@@ -1,13 +1,42 @@
-﻿* { box-sizing: border-box; }
+﻿* {
+  box-sizing: border-box;
+}
+
+.form-auth{
+  margin-left: 60vh;
+  margin-right: 60vh;
+}
 
 body {
   margin: 0;
   font-family: Arial, sans-serif;
 }
 
-header, footer {
+header,
+footer {
+  display: flex;
+  justify-content: space-between;
   padding: 12px 16px;
   border-bottom: 1px solid #ccc;
+  vertical-align: middle;
+  text-align: center;
+}
+
+header nav {
+  display: flex;
+  align-items: center;
+  margin-left: calc(margin-right*2);
+}
+
+.vinculos{
+  gap: 5vh;
+  display: flex;
+}
+
+.subtitulo{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
 }
 
 footer {
@@ -23,22 +52,21 @@ nav a {
   margin-right: 12px;
 }
 
-section {
-  margin-bottom: 20px;
-}
-
 fieldset {
   padding: 12px;
 }
 
-form > div {
-  margin-bottom: 8px;
+form{
+
+}
+form div{
+  display: flex;
+  justify-content: space-between;
 }
 
 label {
   display: inline-block;
-  min-width: 170px;
-  vertical-align: top;
+  vertical-align: middle;
 }
 
 input[type="text"],
@@ -55,7 +83,8 @@ table {
   border-collapse: collapse;
 }
 
-th, td {
+th,
+td {
   border: 1px solid #ccc;
   padding: 6px;
   text-align: left;
@@ -68,27 +97,42 @@ pre {
   margin: 0;
 }
 
+.div-filtros {
+  display: flex;
+  justify-content: space-between;
+}
+
+.form-filtros {
+  display: flex;
+  justify-content: end;
+  align-items: center;
+  gap: 10px;
+}
+
 /* Cuando el formulario está abierto: centrado y flotante */
 .panel-formulario-open {
   position: fixed;
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
-  
+
   width: 90%;
-  max-width: 500px; /* Ancho máximo cómodo para el formulario */
-  max-height: 90vh; /* Evita que se salga de la pantalla en celulares */
-  overflow-y: auto; /* Permite hacer scroll interno si hay muchos campos */
-  
+  max-width: 500px;
+  /* Ancho máximo cómodo para el formulario */
+  max-height: 90vh;
+  /* Evita que se salga de la pantalla en celulares */
+  overflow-y: auto;
+  /* Permite hacer scroll interno si hay muchos campos */
+
   background: #fff;
   border: 1px solid #ccc;
   border-radius: 10px;
   padding: 20px;
   z-index: 1000;
-  
+
   /* Sombra gigante que oscurece toda la pantalla de fondo */
   box-shadow: 0 0 0 100vmax rgba(0, 0, 0, 0.6), 0 10px 25px rgba(0, 0, 0, 0.3);
-  z-index: 9999; 
+  z-index: 9999;
 }
 
 .formulario-backdrop {
@@ -103,7 +147,8 @@ pre {
 }
 
 .panel-formulario-close {
-  display: none; /* Oculta el contenido del formulario cuando está cerrado */
+  display: none;
+  /* Oculta el contenido del formulario cuando está cerrado */
 }
 
 /* Estilo del botón/título para abrir y cerrar */
@@ -133,4 +178,36 @@ pre {
   padding: 6px;
   border: 1px solid #ccc;
   border-radius: 4px;
+}
+
+/* CSS */
+button {
+  background-color: #d1d1d1;
+  border-radius: 12px;
+  color: #000;
+  cursor: pointer;
+  font-weight: bold;
+  padding: 10px 15px;
+  text-align: center;
+  transition: 200ms;
+  box-sizing: border-box;
+  border: 0;
+  font-size: 16px;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+}
+
+button:not(:disabled):hover,
+button:not(:disabled):focus {
+  color: #fff;
+  outline: 0;
+  background: #272727;
+  box-shadow: 0 0 0 2px rgba(0,0,0,.2), 0 3px 8px 0 rgba(0,0,0,.15);
+}
+
+button:disabled {
+  filter: saturate(0.2) opacity(0.5);
+  -webkit-filter: saturate(0.2) opacity(0.5);
+  cursor: not-allowed;
 }

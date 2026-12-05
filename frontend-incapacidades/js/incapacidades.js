@@ -232,7 +232,7 @@ async function guardarIncapacidad(evento) {
   } catch (error) {
     alert("Error al guardar la incapacidad: " + error.message);
   }
-  $("tEmpleados").innerHTML = "Cargando registros...";
+  $("tIncapacidades").innerHTML = "Cargando registros...";
   await listarIncapacidades();
   toggleFormulario();
 }
