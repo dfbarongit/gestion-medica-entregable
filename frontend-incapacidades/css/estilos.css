@@ -12,9 +12,23 @@
 }
 
 .form-auth {
-  margin-left: 70vh;
-  margin-right: 70vh;
-  padding: 20px;
+  max-width: 460px;
+  width: 100%;
+  margin: 40px auto;
+  padding: 24px;
+}
+
+.form-auth div {
+  gap: 12px;
+}
+
+.form-auth label {
+  min-width: 135px;
+}
+
+.form-auth input {
+  width: 100%;
+  max-width: 260px;
 }
 
 body {
@@ -161,17 +175,37 @@ tbody tr:last-child td {
 
 .div-filtros {
   display: flex;
+  flex-wrap: wrap;
+  align-items: center;
   justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px;
+  border-radius: 10px;
   background-color: #bce5ef;
   width: 100%;
 }
 
 .form-filtros {
   display: flex;
-  justify-content: end;
+  flex-wrap: wrap;
+  justify-content: flex-end;
   align-items: center;
-  border: 20px;
   gap: 10px;
+  flex: 1;
+}
+
+.form-filtros div {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px;
+}
+
+.form-filtros input[type="date"],
+.form-filtros input[type="text"],
+.form-filtros select {
+  width: 170px;
+  max-width: 100%;
 }
 
 .form-filtros div {
