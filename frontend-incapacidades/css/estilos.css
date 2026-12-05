@@ -12,15 +12,19 @@
 }
 
 .form-auth {
-  margin-left: 60vh;
-  margin-right: 60vh;
+  margin-left: 70vh;
+  margin-right: 70vh;
+  padding: 20px;
 }
 
 body {
+  display: flex;
+  flex-direction: column;
   margin: 0;
   font-family: "Gill Sans", "Gill Sans MT", Calibri, "Trebuchet MS", sans-serif;
   background-color: var(--color-fondo);
   color: var(--color-oscuro);
+  min-height: 100vh;
 }
 
 header,
@@ -59,11 +63,14 @@ header nav {
 }
 
 footer {
+  display: flex;
+  flex-direction: column;
   border-top: 1px solid #bce5ef;
   border-bottom: 0;
 }
 
 main {
+  flex: 1;
   padding: 16px;
 }
 

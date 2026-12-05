@@ -13,7 +13,7 @@
         <div class="vinculos">
 
             <h1>Gestión de Incapacidades</h1>
-            
+
             <nav aria-label="Navegación principal">
                 <a href="empleados.html">Empleados</a>
                 <a href="incapacidades.html">Incapacidades</a>
@@ -38,13 +38,11 @@
         <div id="formulario-backdrop" class="formulario-backdrop" aria-hidden="true"></div>
 
         <div class="panel-formulario-close" id="formulario-principal">
-            <summary>Datos del empleado</summary>
-
-            <button id="btnFormClose">Cerrar</button>
+            <div class="panel-form-div">
+                <h4 id="titulo_form">Nuevo seguimiento</h4>
+                <button id="btnFormClose">Cerrar</button>
+            </div>
             <section>
-
-                <fieldset>
-                    <legend><strong id="titulo_form">Nuevo seguimiento</strong></legend>
                     <form action="">
                         <div>
                             <label>Incapacidad:</label>
@@ -76,11 +74,11 @@
                             <input id="usuario_responsable_nombre" type="text" disabled>
                             <input id="usuario_responsable" type="hidden">
                         </div>
-
-                        <button type="submit" id="btnGuardar">Registrar seguimiento</button>
-                        <button type="reset" id="btnLimpiarSeguimiento">Limpiar</button>
+                        <div class="form-buttons">
+                            <button type="submit" id="btnGuardar">Registrar seguimiento</button>
+                            <button type="reset" id="btnLimpiarSeguimiento">Limpiar</button>
+                        </div>
                     </form>
-                </fieldset>
             </section>
         </div>
 
@@ -108,7 +106,7 @@
                     <select id="filtroResponsable">
                         <option value="">Todos</option>
                     </select>
-                    
+
                     <button type="button" id="btnBuscarHistorial">Buscar</button>
                     <button type="button" id="btnLimpiarFiltrosHistorial">Limpiar</button>
                 </form>

@@ -38,13 +38,11 @@
         <div id="formulario-backdrop" class="formulario-backdrop" aria-hidden="true"></div>
 
         <div class="panel-formulario-close" id="formulario-principal">
-            <summary>Datos del empleado</summary>
-
-            <button id="btnFormClose">Cerrar</button>
+            <div class="panel-form-div">
+                <h4 id="titulo_form">Nueva incapacidad</h4>
+                <button id="btnFormClose">Cerrar</button>
+            </div>
             <section>
-
-                <fieldset>
-                    <legend><strong id="titulo_form">Nueva incapacidad</strong></legend>
                     <form action="">
                         <input id="id" type="text" hidden>
                         <div>
@@ -95,11 +93,11 @@
                                 <option value="finalizada">Finalizada</option>
                             </select>
                         </div>
-
-                        <button type="submit" id="btnGuardar">Guardar</button>
-                        <button type="reset" id="btnLimpiarIncapacidad">Limpiar</button>
+                        <div class="form-buttons">  
+                            <button type="submit" id="btnGuardar">Guardar</button>
+                            <button type="reset" id="btnLimpiarIncapacidad">Limpiar</button>
+                        </div>
                     </form>
-                </fieldset>
             </section>
         </div>
 
